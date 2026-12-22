@@ -1,133 +1,1002 @@
+
 <!DOCTYPE html>
-<html>
-	<head>
-		<meta http-equiv="Content-Type" content="text/html;charset=UTF-8" />
-		<title>Aurelia Heights</title>
-		<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0" />
-		<meta name="apple-mobile-web-app-capable" content="yes" />
-		<meta name="apple-mobile-web-app-status-bar-style" content="black" />
-		<meta property="og:title" content="Aurelia Heights">
-		<meta property="og:description" content="">
-		<meta name="mobile-web-app-capable" content="yes" />
-		<meta property="og:image" content="preview.jpg">
-		<style type="text/css" title="Default">
-			/* fullscreen */
-			html {
-				height:100%;
-			}
-			body {
-				height:100%;
-				margin: 0px;
-				background: black;
-				color: white;
-				overflow:hidden; /* disable scrollbars */
-				-webkit-tap-highlight-color: rgba(0, 0, 0, 0); /* remove highlight on tab for iOS/Android */
-			}
-			/* fix for scroll bars on webkit & >=Mac OS X Lion */
-			::-webkit-scrollbar {
-				background-color: rgba(0,0,0,0.5);
-				width: 0.75em;
-				height: 0.75em;
-			}
-			::-webkit-scrollbar-thumb {
-				background-color:  rgba(255,255,255,0.5);
-			}
-		</style>
-	</head>
-	<body>
-<!-- - - - - - - 8<- - - - - - cut here - - - - - 8<- - - - - - - -->
-		<script type="text/javascript" src="pano2vr_player.js?ts=81261872">
-		</script>
-		<script type="text/javascript" src="skin.js?ts=81261872">
-		</script>
-		<script src="https://www.youtube.com/iframe_api"></script>
-		<script src="https://player.vimeo.com/api/player.js"></script>
-		<script src="3rdparty/lottie/lottie.min.js"></script>
-		<div id="container" style="width:100%;height:100%;overflow:hidden;">
-		<br>Loading...<br><br>
-		</div>
-		<script type="text/javascript">
-		function parseParams(paramsString, params) {
-			paramsString = paramsString.substring(1);
-			var firstSeparatorPos = paramsString.indexOf(",");
-			if (firstSeparatorPos != -1) {
-				params.startNode = paramsString.slice(0, firstSeparatorPos);
-				var viewingParamsString = paramsString.slice(firstSeparatorPos + 1);
-				var viewingParams = viewingParamsString.split(",");
-				if (viewingParams.length >= 3) {
-					var startView = {};
-					startView["pan"] = viewingParams[0];
-					startView["tilt"] = viewingParams[1];
-					startView["fov"] = viewingParams[2];
-					if (viewingParams.length >= 4) {
-						startView["projection"] = viewingParams[3];
-					}
-					params.startView = startView;
-				}
-			} else {
-				params.startNode = paramsString;
-				params.startView = "";
-			}
-		}
-		var params = {};
-		parseParams(document.location.hash, params);
-		var startNode = params.startNode;
-		var startView = params.startView;
-		if (("onhashchange" in window) && (!(/MSIE (\d+\.\d+);/.test(navigator.userAgent)))) {
-			window.onhashchange = function () {
-				parseParams(window.location.hash, params);
-				pano.openNext('{' + params.startNode + '}', params.startView);
-			}
-		} else {
-			var lastHash = window.location.hash;
-			window.setInterval(function () {
-				if (window.location.hash != lastHash) {
-					lastHash = window.location.hash;
-					parseParams(window.location.hash, params);
-					pano.openNext('{' + params.startNode + '}', params.startView);
-				}
-			}, 100);
-		}
-			// create the panorama player with the container
-			pano=new pano2vrPlayer("container");
-			pano.startNode = startNode;
-			pano.startView = startView;
-			pano.setQueryParameter("ts=81261872")
-			// add the skin object
-			skin=new pano2vrSkin(pano);
-			// load the configuration
-			window.addEventListener("load", function() {
-				pano.readConfigUrlAsync("pano.xml?ts=81261872");
-			});
-			if (window.navigator.userAgent.match(/Safari/i)) {
-				// fix for white borders, rotation on iPhone
-				function iosHfix(e) {
-					window.scrollTo(0, 1);
-					var container=document.getElementById("container");
-					var oh=container.offsetHeight;
-					document.documentElement.style.setProperty('height', '100vh');
-					if (oh!=container.offsetHeight) {
-						container.style.setProperty('height',"100%");
-					} else {
-						container.style.setProperty('height',window.innerHeight+"px");
-					}
-					window.scrollTo(0, 0);
-					pano.setViewerSize(container.offsetWidth, container.offsetHeight);
-				};
-				setTimeout(iosHfix,0);
-				setTimeout(iosHfix,100);
-				window.addEventListener("resize", function() {
-					setTimeout(iosHfix,0);
-					// hide toolbar on iPad happens with a delay
-					setTimeout(iosHfix,500);
-					setTimeout(iosHfix,1000);
-					setTimeout(iosHfix,2000);
-				});
-			}
-		</script>
-		<noscript>
-			<p><b>Please enable Javascript!</b></p>
-		</noscript>
-<!-- - - - - - - 8<- - - - - - cut here - - - - - 8<- - - - - - - -->
-	</body>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AURELIA HEIGHTS — Phraimz Concepts</title>
+
+<meta name="description"
+content="Aurelia Heights — An immersive exterior virtual experience by Phraimz Concepts.">
+
+<style>
+
+/* RESET */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#080808;
+    color:#fff;
+    font-family:Arial, Helvetica, sans-serif;
+    overflow-x:hidden;
+}
+
+a{
+    color:inherit;
+    text-decoration:none;
+}
+
+button{
+    font-family:inherit;
+    color:inherit;
+    cursor:pointer;
+}
+
+/* HERO */
+
+.hero{
+    position:relative;
+    width:100%;
+    height:100vh;
+    height:100svh;
+    min-height:500px;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* SIX EXTERIOR BACKGROUNDS */
+
+.hero-background{
+    position:absolute;
+    inset:0;
+    background-size:cover;
+    background-position:center;
+    opacity:0;
+    transition:opacity 1.8s ease-in-out;
+}
+
+.hero-background.active{
+    opacity:1;
+}
+
+.hero-background::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:inherit;
+    background-size:cover;
+    background-position:center;
+}
+
+.hero-background.active::before{
+    animation:subtleMovement 15s ease-in-out both;
+}
+
+/* CINEMATIC OVERLAY */
+
+.hero-overlay{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+
+    background:linear-gradient(
+        180deg,
+        rgba(0,0,0,.50) 0%,
+        rgba(0,0,0,.12) 38%,
+        rgba(0,0,0,.25) 65%,
+        rgba(0,0,0,.72) 100%
+    );
+
+    z-index:2;
+}
+
+.hero-vignette{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+
+    background:radial-gradient(
+        circle at center,
+        transparent 25%,
+        rgba(0,0,0,.42) 100%
+    );
+
+    z-index:3;
+}
+
+/* TOP BAR */
+
+.topbar{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    padding:32px 45px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+
+    z-index:20;
+}
+
+.logo{
+    font-size:13px;
+    letter-spacing:4px;
+    font-weight:500;
+}
+
+.logo-sub{
+    margin-top:7px;
+    font-size:8px;
+    letter-spacing:3px;
+    opacity:.55;
+}
+
+/* CONTACT TAB */
+
+.contact-tab{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 0;
+
+    background:none;
+    border:none;
+
+    font-size:9px;
+    letter-spacing:3px;
+    opacity:.8;
+
+    transition:opacity .3s ease;
+}
+
+.contact-tab:hover{
+    opacity:1;
+}
+
+.contact-tab::after{
+    content:"";
+    width:28px;
+    height:1px;
+    background:rgba(255,255,255,.7);
+    transition:width .4s ease;
+}
+
+.contact-tab:hover::after{
+    width:45px;
+}
+
+/* HERO CONTENT */
+
+.hero-content{
+    position:relative;
+    z-index:10;
+    width:90%;
+    max-width:1200px;
+    text-align:center;
+
+    animation:heroReveal 1.6s
+    cubic-bezier(.16,1,.3,1) forwards;
+}
+
+.eyebrow{
+    margin-bottom:28px;
+    font-size:10px;
+    letter-spacing:7px;
+    opacity:.75;
+}
+
+.title{
+    font-size:clamp(60px,10vw,150px);
+    line-height:.9;
+    font-weight:300;
+    letter-spacing:-6px;
+    text-transform:uppercase;
+}
+
+.subtitle{
+    margin-top:35px;
+    font-size:11px;
+    letter-spacing:5px;
+    text-transform:uppercase;
+    opacity:.8;
+}
+
+/* ENTER EXPERIENCE BUTTON */
+
+.enter-container{
+    margin-top:55px;
+    display:flex;
+    justify-content:center;
+}
+
+.enter-button{
+    position:relative;
+    width:175px;
+    height:175px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.55);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+
+    transition:
+        transform .5s ease,
+        border-color .5s ease;
+}
+
+.enter-button::before{
+    content:"";
+    position:absolute;
+    width:0;
+    height:0;
+    border-radius:50%;
+    background:#fff;
+
+    transition:
+        width .65s cubic-bezier(.16,1,.3,1),
+        height .65s cubic-bezier(.16,1,.3,1);
+}
+
+.enter-button span{
+    position:relative;
+    z-index:2;
+    font-size:9px;
+    letter-spacing:3px;
+    transition:color .4s ease;
+}
+
+.enter-button:hover{
+    transform:scale(1.07);
+    border-color:#fff;
+}
+
+.enter-button:hover::before{
+    width:210px;
+    height:210px;
+}
+
+.enter-button:hover span{
+    color:#111;
+}
+
+/* EXTERIOR IMAGE COUNTER */
+
+.image-counter{
+    position:absolute;
+    right:45px;
+    top:50%;
+    transform:translateY(-50%);
+    z-index:10;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:10px;
+
+    font-size:10px;
+    letter-spacing:2px;
+    opacity:.8;
+}
+
+.counter-line{
+    width:1px;
+    height:35px;
+    background:rgba(255,255,255,.6);
+}
+
+.counter-total{
+    opacity:.5;
+}
+
+/* HERO FOOTER */
+
+.hero-footer{
+    position:absolute;
+    left:45px;
+    right:45px;
+    bottom:30px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    z-index:10;
+}
+
+.scroll-indicator{
+    font-size:8px;
+    letter-spacing:3px;
+    opacity:.6;
+}
+
+.scroll-line{
+    display:inline-block;
+    width:45px;
+    height:1px;
+    background:rgba(255,255,255,.5);
+    margin-left:10px;
+    vertical-align:middle;
+}
+
+.hero-tagline{
+    font-size:8px;
+    letter-spacing:3px;
+    opacity:.5;
+}
+
+/* CONTACT OVERLAY */
+
+.contact-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(5,5,5,.96);
+    z-index:80;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    opacity:0;
+    visibility:hidden;
+
+    transition:
+        opacity .5s ease,
+        visibility .5s ease;
+}
+
+.contact-overlay.active{
+    opacity:1;
+    visibility:visible;
+}
+
+.contact-content{
+    width:90%;
+    max-width:700px;
+    text-align:center;
+    transform:translateY(25px);
+
+    transition:transform .6s
+    cubic-bezier(.16,1,.3,1);
+}
+
+.contact-overlay.active .contact-content{
+    transform:translateY(0);
+}
+
+.contact-label{
+    font-size:9px;
+    letter-spacing:5px;
+    opacity:.45;
+    margin-bottom:30px;
+}
+
+.contact-content h2{
+    font-size:clamp(45px,7vw,80px);
+    font-weight:300;
+    letter-spacing:-3px;
+    line-height:.95;
+    margin-bottom:35px;
+}
+
+.contact-description{
+    max-width:500px;
+    margin:auto;
+    font-size:12px;
+    line-height:1.9;
+    color:rgba(255,255,255,.5);
+}
+
+.contact-links{
+    margin-top:45px;
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    flex-wrap:wrap;
+}
+
+.contact-link{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    font-size:11px;
+    letter-spacing:1px;
+}
+
+.contact-link small{
+    font-size:8px;
+    letter-spacing:3px;
+    opacity:.4;
+}
+
+.contact-link:hover{
+    opacity:.7;
+}
+
+.contact-close{
+    position:absolute;
+    top:30px;
+    right:45px;
+    font-size:9px;
+    letter-spacing:3px;
+    opacity:.6;
+    background:none;
+    border:none;
+}
+
+.contact-close:hover{
+    opacity:1;
+}
+
+/* LOADING SCREEN */
+
+.loading{
+    position:fixed;
+    inset:0;
+    background:#080808;
+    z-index:100;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+
+    opacity:0;
+    visibility:hidden;
+    transition:opacity .7s ease;
+}
+
+.loading.active{
+    opacity:1;
+    visibility:visible;
+}
+
+.loading-title{
+    font-size:13px;
+    letter-spacing:7px;
+    margin-bottom:25px;
+}
+
+.loading-text{
+    font-size:8px;
+    letter-spacing:4px;
+    opacity:.45;
+    margin-bottom:18px;
+}
+
+.progress{
+    width:180px;
+    height:1px;
+    background:rgba(255,255,255,.15);
+    overflow:hidden;
+}
+
+.progress-bar{
+    width:0%;
+    height:100%;
+    background:#fff;
+}
+
+/* ANIMATIONS */
+
+@keyframes subtleMovement{
+
+    from{
+        transform:scale(1.01);
+    }
+
+    to{
+        transform:scale(1.09);
+    }
+
+}
+
+@keyframes heroReveal{
+
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+    .topbar{
+        padding:22px 20px;
+    }
+
+    .logo{
+        font-size:10px;
+        letter-spacing:3px;
+    }
+
+    .logo-sub{
+        font-size:6px;
+        letter-spacing:2px;
+    }
+
+    .contact-tab{
+        font-size:7px;
+        letter-spacing:2px;
+    }
+
+    .contact-tab::after{
+        width:20px;
+    }
+
+    .eyebrow{
+        font-size:7px;
+        letter-spacing:4px;
+        margin-bottom:22px;
+    }
+
+    .title{
+        font-size:13vw;
+        letter-spacing:-3px;
+        line-height:1;
+    }
+
+    .subtitle{
+        font-size:8px;
+        letter-spacing:3px;
+        line-height:1.8;
+        max-width:300px;
+        margin:25px auto 0;
+    }
+
+    .enter-container{
+        margin-top:40px;
+    }
+
+    .enter-button{
+        width:145px;
+        height:145px;
+    }
+
+    .enter-button span{
+        font-size:8px;
+    }
+
+    .hero-footer{
+        left:20px;
+        right:20px;
+        bottom:20px;
+    }
+
+    .hero-tagline{
+        display:none;
+    }
+
+    .image-counter{
+        right:15px;
+        font-size:8px;
+    }
+
+    .contact-close{
+        top:22px;
+        right:20px;
+        font-size:8px;
+    }
+
+    .contact-content h2{
+        font-size:48px;
+        letter-spacing:-2px;
+    }
+
+    .contact-links{
+        flex-direction:column;
+        align-items:center;
+        gap:25px;
+    }
+
+}
+
+/* REDUCED MOTION */
+
+@media(prefers-reduced-motion:reduce){
+
+    *,
+    *::before,
+    *::after{
+        animation:none !important;
+        transition:none !important;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <!-- SIX EXTERIOR RENDERINGS -->
+
+    <div class="hero-background active"
+         style="background-image:url('exterior-01.jpg')">
+    </div>
+
+    <div class="hero-background"
+         style="background-image:url('exterior-02.jpg')">
+    </div>
+
+    <div class="hero-background"
+         style="background-image:url('exterior-03.jpg')">
+    </div>
+
+    <div class="hero-background"
+         style="background-image:url('exterior-04.jpg')">
+    </div>
+
+    <div class="hero-background"
+         style="background-image:url('exterior-05.jpg')">
+    </div>
+
+    <div class="hero-background"
+         style="background-image:url('exterior-06.jpg')">
+    </div>
+
+    <div class="hero-overlay"></div>
+    <div class="hero-vignette"></div>
+
+    <!-- TOP BAR -->
+
+    <header class="topbar">
+
+        <div>
+
+            <div class="logo">
+                PHRAIMZ CONCEPTS
+            </div>
+
+            <div class="logo-sub">
+                DESIGN · ENGINEERING · DEVELOPMENT
+            </div>
+
+        </div>
+
+        <button class="contact-tab"
+                id="contactButton">
+            CONTACT
+        </button>
+
+    </header>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="hero-content">
+
+        <div class="eyebrow">
+            INTERACTIVE EXTERIOR VIRTUAL TOUR
+        </div>
+
+        <h1 class="title">
+            AURELIA HEIGHTS
+        </h1>
+
+        <div class="subtitle">
+            A Contemporary Residential Experience
+        </div>
+
+        <div class="enter-container">
+
+            <a href="tour.html"
+               class="enter-button"
+               id="enterTour">
+
+                <span>
+                    ENTER EXPERIENCE
+                </span>
+
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- EXTERIOR IMAGE COUNTER -->
+
+    <div class="image-counter">
+
+        <span id="currentImage">01</span>
+
+        <span class="counter-line"></span>
+
+        <span class="counter-total">06</span>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="hero-footer">
+
+        <div class="scroll-indicator">
+
+            EXPLORE THE PROJECT
+
+            <span class="scroll-line"></span>
+
+        </div>
+
+        <div class="hero-tagline">
+
+            ARCHITECTURE · EXPERIENCED
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT OVERLAY -->
+
+<div class="contact-overlay"
+     id="contactOverlay">
+
+    <button class="contact-close"
+            id="contactClose">
+
+        CLOSE ×
+
+    </button>
+
+    <div class="contact-content">
+
+        <div class="contact-label">
+            PHRAIMZ CONCEPTS
+        </div>
+
+        <h2>
+            LET'S TALK
+        </h2>
+
+        <p class="contact-description">
+
+            Have a project in mind or want to explore
+            an immersive experience for your development?
+
+            Get in touch with us.
+
+        </p>
+
+        <div class="contact-links">
+
+            <a href="mailto:ephraimikwueze@gmail.com"
+               class="contact-link">
+
+                <small>EMAIL</small>
+
+                ephraimikwueze@gmail.com
+
+            </a>
+
+            <a href="https://wa.me/2347066456141"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="contact-link">
+
+                <small>WHATSAPP</small>
+
+                0706 645 6141
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- LOADING SCREEN -->
+
+<div class="loading" id="loading">
+
+    <div class="loading-title">
+        AURELIA HEIGHTS
+    </div>
+
+    <div class="loading-text">
+        ENTERING EXPERIENCE
+    </div>
+
+    <div class="progress">
+
+        <div class="progress-bar"
+             id="progressBar">
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* RANDOM EXTERIOR SLIDESHOW */
+
+const backgrounds =
+    document.querySelectorAll(".hero-background");
+
+const currentImage =
+    document.getElementById("currentImage");
+
+let currentIndex = 0;
+
+/* Duration of each exterior in milliseconds */
+
+const slideDuration = 6000;
+
+/* Exterior image filenames */
+
+const exteriorImages = [
+    "exterior-01.jpg",
+    "exterior-02.jpg",
+    "exterior-03.jpg",
+    "exterior-04.jpg",
+    "exterior-05.jpg",
+    "exterior-06.jpg"
+];
+
+/* Preload exterior images */
+
+exteriorImages.forEach(function(src){
+
+    const image = new Image();
+
+    image.src = src;
+
+});
+
+/* Random selection without immediate repetition */
+
+function changeExterior(){
+
+    let nextIndex;
+
+    do{
+
+        nextIndex = Math.floor(
+            Math.random() * backgrounds.length
+        );
+
+    }while(nextIndex === currentIndex);
+
+    backgrounds[currentIndex]
+        .classList.remove("active");
+
+    backgrounds[nextIndex]
+        .classList.add("active");
+
+    currentIndex = nextIndex;
+
+    currentImage.textContent =
+        String(currentIndex + 1).padStart(2, "0");
+
+}
+
+/* Change exterior every 6 seconds */
+
+setInterval(changeExterior, slideDuration);
+
+
+/* ENTER TOUR */
+
+const enterTour =
+    document.getElementById("enterTour");
+
+const loading =
+    document.getElementById("loading");
+
+const progressBar =
+    document.getElementById("progressBar");
+
+enterTour.addEventListener("click",function(event){
+
+    event.preventDefault();
+
+    const destination = this.href;
+
+    loading.classList.add("active");
+
+    let progress = 0;
+
+    const interval = setInterval(function(){
+
+        progress += Math.random() * 16;
+
+        if(progress >= 100){
+
+            progress = 100;
+
+            clearInterval(interval);
+
+            setTimeout(function(){
+
+                window.location.href = destination;
+
+            },500);
+
+        }
+
+        progressBar.style.width = progress + "%";
+
+    },120);
+
+});
+
+
+/* CONTACT OVERLAY */
+
+const contactButton =
+    document.getElementById("contactButton");
+
+const contactOverlay =
+    document.getElementById("contactOverlay");
+
+const contactClose =
+    document.getElementById("contactClose");
+
+contactButton.addEventListener("click",function(){
+
+    contactOverlay.classList.add("active");
+
+});
+
+contactClose.addEventListener("click",function(){
+
+    contactOverlay.classList.remove("active");
+
+});
+
+/* Close contact overlay with Escape */
+
+document.addEventListener("keydown",function(event){
+
+    if(event.key === "Escape"){
+
+        contactOverlay.classList.remove("active");
+
+    }
+
+});
+
+
+/* RESET LOADING SCREEN */
+
+window.addEventListener("pageshow",function(){
+
+    loading.classList.remove("active");
+
+    progressBar.style.width = "0%";
+
+});
+
+</script>
+
+</body>
 </html>
